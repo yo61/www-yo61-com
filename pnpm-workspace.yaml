@@ -10,3 +10,7 @@ savePrefix: ""
 auditConfig:
   ignoreGhsas:
     - GHSA-fc5q-39xc-vjpf
+
+# Drop once miniflare pins a patched ws; see decisions/2026-12-02-override-ws.md.
+overrides:
+  ws: 8.23.1
