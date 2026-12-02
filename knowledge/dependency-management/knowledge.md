@@ -21,3 +21,8 @@
 - Dependabot bumps only the packages in its group. A fix that ships in a transitive dependency
   inside its parent's range (`@astrojs/language-server` allows astro2tsx `^0.1.2`) stays at the
   locked version until `pnpm update <pkg> --depth Infinity` moves it.
+- An advisory with a patched version can still be unreachable by update when the parent pins the
+  dependency exactly. Seen 2026-12-02: miniflare pins `ws: 8.21.0`; GHSA-37g9-w4hg-h9qr (fixed in
+  8.23.0) blocked #48 until `overrides` in `pnpm-workspace.yaml` forced `ws` to 8.23.1.
+- pnpm 12 reads `overrides` from `pnpm-workspace.yaml` and records them at the top of
+  `pnpm-lock.yaml`; `pnpm audit` reports nothing for an advisory an override has removed.
