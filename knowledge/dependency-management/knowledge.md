@@ -26,3 +26,8 @@
   8.23.0) blocked #48 until `overrides` in `pnpm-workspace.yaml` forced `ws` to 8.23.1.
 - pnpm 12 reads `overrides` from `pnpm-workspace.yaml` and records them at the top of
   `pnpm-lock.yaml`; `pnpm audit` reports nothing for an advisory an override has removed.
+- A parent's caret range can block a fix as firmly as an exact pin when the patch ships only in a
+  new major. Seen 2026-12-10: svgo 4.1.0 declares `css-what ^7.0.0`; three advisories fixed in
+  8.1.0 blocked #63-#66 until an override forced `css-what` to 8.1.0.
+- `pnpm build` is no evidence for a package the site never loads. svgo runs only for SVG
+  components and this site has none, so an override under svgo needs svgo exercised directly.
