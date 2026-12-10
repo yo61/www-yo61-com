@@ -11,6 +11,8 @@ auditConfig:
   ignoreGhsas:
     - GHSA-fc5q-39xc-vjpf
 
-# Drop once miniflare pins a patched ws; see decisions/2026-12-02-override-ws.md.
 overrides:
+  # Drop once miniflare pins a patched ws; see decisions/2026-12-02-override-ws.md.
   ws: 8.23.1
+  # Drop once svgo depends on css-what ^8; see decisions/2026-12-10-override-css-what.md.
+  css-what: 8.1.0
