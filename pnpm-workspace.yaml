@@ -16,3 +16,5 @@ overrides:
   ws: 8.23.1
   # Drop once svgo depends on css-what ^8; see decisions/2026-12-10-override-css-what.md.
   css-what: 8.1.0
+  # Drop once svgo depends on css-select ^7; see decisions/2026-12-23-override-css-select.md.
+  css-select: 7.0.0
