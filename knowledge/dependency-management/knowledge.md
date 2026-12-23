@@ -29,5 +29,10 @@
 - A parent's caret range can block a fix as firmly as an exact pin when the patch ships only in a
   new major. Seen 2026-12-10: svgo 4.1.0 declares `css-what ^7.0.0`; three advisories fixed in
   8.1.0 blocked #63-#66 until an override forced `css-what` to 8.1.0.
+- When the fix is in a new major of a leaf, check what that major removed against what its
+  parent calls, and prefer overriding the parent to a release that declares the fixed range.
+  Seen 2026-12-23: `domutils` 4 dropped its `isTag` re-export, which css-select 6 calls on its
+  default adapter, so the override went on `css-select` 7.0.0 (declares `domutils ^4.0.2`), not
+  on `domutils`.
 - `pnpm build` is no evidence for a package the site never loads. svgo runs only for SVG
   components and this site has none, so an override under svgo needs svgo exercised directly.
