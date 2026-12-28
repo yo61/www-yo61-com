@@ -36,7 +36,7 @@ deliberate edit, made in both copies); YO61-52
       `environment: production`
     - No job that runs a pull request's code (`ci`) reads a secret
     - Every action is pinned to a full SHA with a version comment, and `prek run --all-files`
-      passes with `JACTIONLINT_ONLINE=1`
+      passes with `ARBITRE_ONLINE=1`
 
 ## Severity: blocking
 
