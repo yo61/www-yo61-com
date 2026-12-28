@@ -17,10 +17,15 @@ repos:
       - id: conventional-pre-commit
         stages: [commit-msg]
 
-  - repo: https://github.com/jdx/jactionlint
-    rev: 89e2bcc95c89e7d4509061a19636c436f808a726 # frozen: v3.0.0
+  # arbitre publishes no hooks of its own; mise.toml pins the version.
+  - repo: local
     hooks:
-      - id: jactionlint
+      - id: arbitre
+        name: Lint GitHub Actions files
+        entry: arbitre
+        language: system
+        types: [yaml]
+        files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
 
   - repo: local
     hooks:
