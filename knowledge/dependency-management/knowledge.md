@@ -36,3 +36,7 @@
   on `domutils`.
 - `pnpm build` is no evidence for a package the site never loads. svgo runs only for SVG
   components and this site has none, so an override under svgo needs svgo exercised directly.
+- An exact override ages like any other pin and can itself hold the vulnerable version. Seen
+  2027-01-02: the `ws: 8.23.1` override from #49 fell inside four new advisories (fixed in 8.23.2
+  and 8.23.4) and failed #91-#94. When an audit failure names an overridden package, check the
+  override before the parent.
